@@ -1,0 +1,137 @@
+{
+  "vulnerabilities": {
+    "descriptor": {
+      "db": {
+        "built": "2025-10-16T15:37:09Z",
+        "from": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.3_2025-10-16T01:30:04Z_1760629029.tar.zst?checksum=sha256%3A1ecc258d0519db1ca264d8370f194cb82fe7b435d3a88714184279876780c926",
+        "path": "/var/folders/lw/m1300qkd7d96l0lmq6xqk8jm0000gn/T/veracode_cli_cache/6/vulnerability.db",
+        "schemaVersion": "v6.1.3",
+        "valid": true
+      },
+      "name": "",
+      "timestamp": "2025-10-16T16:43:11.563143-04:00",
+      "version": ""
+    },
+    "distro": {
+      "idLike": null,
+      "name": "",
+      "version": ""
+    },
+    "matches": [],
+    "source": {
+      "target": ".",
+      "type": "directory"
+    }
+  },
+  "secrets": {
+    "ArtifactName": ".",
+    "ArtifactType": "filesystem",
+    "CreatedAt": "2025-10-16T16:43:11.62264-04:00",
+    "Metadata": {
+      "ImageConfig": {
+        "architecture": "",
+        "config": {},
+        "created": "0001-01-01T00:00:00Z",
+        "os": "",
+        "rootfs": {
+          "diff_ids": null,
+          "type": ""
+        }
+      }
+    },
+    "Results": [
+      {
+        "Class": "secret",
+        "Secrets": [
+          {
+            "Category": "Passwords",
+            "Code": {
+              "Lines": [
+                {
+                  "Annotation": "",
+                  "Content": "\t\t\"environmentVariables\": {",
+                  "FirstCause": false,
+                  "Highlighted": "\t\t\"environmentVariables\": {",
+                  "IsCause": false,
+                  "LastCause": false,
+                  "Number": 3,
+                  "Truncated": false
+                },
+                {
+                  "Annotation": "",
+                  "Content": "\t\t\t\"ASPNETCORE_ENVIRONMENT\": \"Development\",",
+                  "FirstCause": false,
+                  "Highlighted": "\t\t\t\"ASPNETCORE_ENVIRONMENT\": \"Development\",",
+                  "IsCause": false,
+                  "LastCause": false,
+                  "Number": 4,
+                  "Truncated": false
+                },
+                {
+                  "Annotation": "",
+                  "Content": "\t\t\t\"identity-azuread-client-secret\": \"~********************************************\"",
+                  "FirstCause": true,
+                  "Highlighted": "\t\t\t\"identity-azuread-client-secret\": \"~********************************************\"",
+                  "IsCause": true,
+                  "LastCause": true,
+                  "Number": 5,
+                  "Truncated": false
+                },
+                {
+                  "Annotation": "",
+                  "Content": "\t\t}",
+                  "FirstCause": false,
+                  "Highlighted": "\t\t}",
+                  "IsCause": false,
+                  "LastCause": false,
+                  "Number": 6,
+                  "Truncated": false
+                }
+              ]
+            },
+            "EndLine": 5,
+            "Layer": {},
+            "Match": "\t\t\t\"identity-azuread-client-secret\": \"~********************************************\"",
+            "RuleID": "test for app secrets",
+            "Severity": "HIGH",
+            "StartLine": 5,
+            "Title": "App secret"
+          }
+        ],
+        "Target": "launchSettings.json"
+      }
+    ],
+    "SchemaVersion": 2
+  },
+  "configs": {
+    "ArtifactName": ".",
+    "ArtifactType": "filesystem",
+    "CreatedAt": "2025-10-16T16:43:12.184594-04:00",
+    "Metadata": {
+      "ImageConfig": {
+        "architecture": "",
+        "config": {},
+        "created": "0001-01-01T00:00:00Z",
+        "os": "",
+        "rootfs": {
+          "diff_ids": null,
+          "type": ""
+        }
+      }
+    },
+    "SchemaVersion": 2
+  },
+  "policy-results": [
+    {
+      "filename": "root",
+      "namespace": "main",
+      "successes": 5,
+      "failures": [
+        {
+          "msg": "secret.rego failed - Found HIGH secret: launchSettings.json: App secret"
+        }
+      ]
+    }
+  ],
+  "policy-passed": false
+}

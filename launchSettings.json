@@ -1,0 +1,8 @@
+{
+	"Docker": {
+		"environmentVariables": {
+			"ASPNETCORE_ENVIRONMENT": "Development",
+			"identity-azuread-client-secret": "~XyZ12345AbCdEfGhIjKlMnOpQrStUvWxYz9876543210"
+		}
+	}
+}
